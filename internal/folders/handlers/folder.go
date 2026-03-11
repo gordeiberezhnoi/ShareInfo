@@ -147,4 +147,52 @@ func GetFolderByUserAndName(folderRepo *repository.FolderRepository) gin.Handler
 	}
 }
 
+func GetPrivateFolderByName(folderRepo *repository.FolderRepository) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		folderName := c.Param("folder_name")
+
+		userIDVal, exists := c.Get("user_id")
+		if !exists {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Не авторизован"})
+			return
+		}
+
+		userID, ok := userIDVal.(int)
+		if !ok {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Некорректный тип user_id"})
+			return
+		}
+
+		user, err := folderRepo.GetUserByID(userID)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Пользователь не найден"})
+			return
+		}
+
+		folder, err := folderRepo.FindByUserAndName(user.Username, folderName)
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Папка не найдена"})
+			return
+		}
+
+		if folder.UserID != userID {
+			c.JSON(http.StatusForbidden, gin.H{"error": "Доступ запрещен"})
+			return
+		}
+
+		posts, err := folderRepo.GetFolderPosts(folder.ID)
+		if err != nil {
+			log.Println("Ошибка получения постов в папке:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Не удалось получить посты"})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{
+			"folder": folder,
+			"posts":  posts,
+			"count":  len(posts),
+		})
+	}
+}
+
 
