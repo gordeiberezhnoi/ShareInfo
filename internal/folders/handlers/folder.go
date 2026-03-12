@@ -331,4 +331,60 @@ func DeleteFolder(repo *repository.FolderRepository) gin.HandlerFunc {
 	}
 }
 
+func AddPostToFolder(folderRepo *repository.FolderRepository, postRepo *postsRepository.PostRepository) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		folderIDStr := c.Param("id")
+		folderID, err := strconv.Atoi(folderIDStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Некорректный ID папки"})
+			return
+		}
+
+		postIDStr := c.Param("post_id")
+		postID, err := strconv.Atoi(postIDStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Некорректный ID поста"})
+			return
+		}
+
+		userIDVal, exists := c.Get("user_id")
+		if !exists {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Не авторизован"})
+			return
+		}
+
+		userID, ok := userIDVal.(int)
+		if !ok {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Некорректный тип user_id"})
+			return
+		}
+
+		isOwner, err := folderRepo.CheckFolderOwnership(folderID, userID)
+		if err != nil || !isOwner {
+			c.JSON(http.StatusForbidden, gin.H{"error": "Доступ к папке запрещен"})
+			return
+		}
+
+		inFolder, err := folderRepo.IsPostInFolder(folderID, postID)
+		if err != nil {
+			log.Println("Ошибка проверки наличия постов в папке:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Ошибка проверки"})
+			return
+		}
+
+		if inFolder {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Пост уже в папке"})
+			return
+		}
+
+		if err := folderRepo.AddPostToFolder(folderID, postID); err != nil {
+			log.Println("Ошибка добавления поста в папку:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Не удалось добавить пост"})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{"message": "Пост добавлен в папку"})
+	}
+}
+
 
