@@ -195,4 +195,140 @@ func GetPrivateFolderByName(folderRepo *repository.FolderRepository) gin.Handler
 	}
 }
 
+func UpdateFolder(repo *repository.FolderRepository) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		folderIDStr := c.Param("id")
+		folderID, err := strconv.Atoi(folderIDStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Некорректный ID папки"})
+			return
+		}
+
+		var input models.UpdateFolderInput
+		if err := c.ShouldBindJSON(&input); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Некорректные данные"})
+			return
+		}
+
+		userIDVal, exists := c.Get("user_id")
+		if !exists {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Не авторизован"})
+			return
+		}
+
+		userID, ok := userIDVal.(int)
+		if !ok {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Некорректный тип user_id"})
+			return
+		}
+
+		isOwner, err := repo.CheckFolderOwnership(folderID, userID)
+		if err != nil {
+			log.Println("Ошибка проверки доступа:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Ошибка проверки доступа"})
+			return
+		}
+
+		if !isOwner {
+			c.JSON(http.StatusForbidden, gin.H{"error": "Доступ запрещен"})
+			return
+		}
+
+		folder, err := repo.FindByID(folderID)
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Папка не найдена"})
+			return
+		}
+
+		// Если меняется имя, проверяем уникальность
+		if input.Name != "" && input.Name != folder.Name {
+			isUnique, err := repo.IsFolderNameUnique(userID, input.Name, folderID)
+			if err != nil {
+				log.Println("Ошибка проверка уникальности имени папки:", err)
+				c.JSON(http.StatusInternalServerError, gin.H{"error": "Ошибка проверки имени"})
+				return
+			}
+
+			if !isUnique {
+				c.JSON(http.StatusBadRequest, gin.H{"error": "Папка с таким именем уже существует"})
+				return
+			}
+
+			folder.Name = input.Name
+		}
+		// Обновляем поля (безопасно)
+		updates := make(map[string]interface{})
+		if input.Name != "" {
+			updates["name"] = input.Name
+			folder.Name = input.Name
+		}
+		if input.IsPrivate != nil {
+			updates["is_private"] = *input.IsPrivate
+			folder.IsPrivate = *input.IsPrivate
+		}
+
+		if len(updates) > 0 {
+			if err := repo.UpdateFields(folderID, updates); err != nil {
+				log.Println("Ошибка обновления папки:", err)
+				c.JSON(http.StatusInternalServerError, gin.H{"error": "Не удалось обновить папку"})
+				return
+			}
+		}
+
+		c.JSON(http.StatusOK, gin.H{
+			"message": "Папка обновлена",
+			"folder":  folder,
+		})
+	}
+}
+
+func DeleteFolder(repo *repository.FolderRepository) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		folderIDStr := c.Param("id")
+		folderID, err := strconv.Atoi(folderIDStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Некорректный ID папки"})
+			return
+		}
+
+		userIDVal, exists := c.Get("user_id")
+		if !exists {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Не авторизован"})
+			return
+		}
+
+		userID, ok := userIDVal.(int)
+		if !ok {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Некорректный тип user_id"})
+			return
+		}
+
+		isOwner, err := repo.CheckFolderOwnership(folderID, userID)
+		if err != nil {
+			log.Println("Ошибка проверки доступа:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Ошибка проверки доступа"})
+			return
+		}
+
+		if !isOwner {
+			c.JSON(http.StatusForbidden, gin.H{"error": "Доступ запрещен"})
+			return
+		}
+
+		folder, err := repo.FindByID(folderID)
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Папка не найдена"})
+			return
+		}
+
+		if err := repo.Delete(folder); err != nil {
+			log.Println("Ошибка удаления папки:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Не удалось удалить папку"})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{"message": "Папка удалена"})
+	}
+}
+
 
