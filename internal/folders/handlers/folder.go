@@ -387,4 +387,46 @@ func AddPostToFolder(folderRepo *repository.FolderRepository, postRepo *postsRep
 	}
 }
 
+func RemovePostFromFolder(repo *repository.FolderRepository) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		folderIDStr := c.Param("id")
+		folderID, err := strconv.Atoi(folderIDStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Некорректный ID папки"})
+			return
+		}
 
+		postIDStr := c.Param("post_id")
+		postID, err := strconv.Atoi(postIDStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Некорректный ID поста"})
+			return
+		}
+
+		userIDVal, exists := c.Get("user_id")
+		if !exists {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Не авторизован"})
+			return
+		}
+
+		userID, ok := userIDVal.(int)
+		if !ok {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Некорректный тип user_id"})
+			return
+		}
+
+		isOwner, err := repo.CheckFolderOwnership(folderID, userID)
+		if err != nil || !isOwner {
+			c.JSON(http.StatusForbidden, gin.H{"error": "Доступ запрещен"})
+			return
+		}
+
+		if err := repo.RemovePostFromFolder(folderID, postID); err != nil {
+			log.Println("Ошибка удаления поста из папки:", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Не удалось убрать пост"})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{"message": "Пост убран из папки"})
+	}
+}
