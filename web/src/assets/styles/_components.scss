@@ -1,0 +1,196 @@
+// ============================================
+// СТИЛИ КОМПОНЕНТОВ
+// ============================================
+
+// Кнопки
+.btn {
+  @include button-base;
+  
+  &-primary {
+    @include button-variant($primary-color);
+  }
+  
+  &-secondary {
+    @include button-variant($secondary-color);
+  }
+  
+  &-accent {
+    @include button-variant($accent-color);
+  }
+  
+  &-success {
+    @include button-variant($success-color);
+  }
+  
+  &-error {
+    @include button-variant($error-color);
+  }
+  
+  &-outline {
+    background-color: transparent;
+    border: $border-width-thin solid $primary-color;
+    color: $primary-color;
+    
+    &:hover:not(:disabled) {
+      background-color: $primary-color;
+      color: $bg-primary;
+    }
+  }
+}
+
+// Карточки
+.card {
+  @include card;
+}
+
+// Инпуты
+.input,
+.textarea,
+.select {
+  @include input-base;
+}
+
+.form-group {
+  margin-bottom: $spacing-md;
+  
+  label {
+    display: block;
+    margin-bottom: $spacing-sm;
+    font-weight: $font-weight-medium;
+    color: $text-primary;
+  }
+}
+
+// Алерты
+.alert {
+  padding: $spacing-md;
+  border-radius: $border-radius-md;
+  margin-bottom: $spacing-md;
+  
+  &-success {
+    background-color: rgba($success-color, 0.1);
+    border: $border-width-thin solid $success-color;
+    color: darken($success-color, 20%);
+  }
+  
+  &-error {
+    background-color: rgba($error-color, 0.1);
+    border: $border-width-thin solid $error-color;
+    color: darken($error-color, 20%);
+  }
+  
+  &-warning {
+    background-color: rgba($warning-color, 0.1);
+    border: $border-width-thin solid $warning-color;
+    color: darken($warning-color, 30%);
+  }
+  
+  &-info {
+    background-color: rgba($info-color, 0.1);
+    border: $border-width-thin solid $info-color;
+    color: darken($info-color, 20%);
+  }
+}
+
+// Бейджи
+.badge {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $border-radius-full;
+  
+  &-primary {
+    background-color: $primary-color;
+    color: $bg-primary;
+  }
+  
+  &-secondary {
+    background-color: $secondary-color;
+    color: $bg-primary;
+  }
+  
+  &-success {
+    background-color: $success-color;
+    color: $bg-primary;
+  }
+  
+  &-error {
+    background-color: $error-color;
+    color: $bg-primary;
+  }
+}
+
+// Модальные окна
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: $z-index-modal-backdrop;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background-color: $bg-primary;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-xl;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: $z-index-modal;
+  
+  &-header {
+    padding: $spacing-lg;
+    border-bottom: $border-width-thin solid $border-color;
+  }
+  
+  &-body {
+    padding: $spacing-lg;
+  }
+  
+  &-footer {
+    padding: $spacing-lg;
+    border-top: $border-width-thin solid $border-color;
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-sm;
+  }
+}
+
+// Загрузка
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid $border-color;
+  border-top-color: $primary-color;
+  border-radius: $border-radius-full;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Пустое состояние
+.empty-state {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $text-muted;
+  
+  &-icon {
+    font-size: 48px;
+    margin-bottom: $spacing-md;
+  }
+  
+  &-text {
+    font-size: $font-size-lg;
+  }
+}

@@ -1,0 +1,318 @@
+// ============================================
+// МИКСИНЫ ДЛЯ АДАПТИВНОСТИ
+// ============================================
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (min-width: $breakpoint-xs) { @content; }
+  }
+  @else if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  }
+  @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  }
+  @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  }
+  @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+  @else if $breakpoint == 2xl {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ ФЛЕКСБОКСА
+// ============================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ ТЕКСТА
+// ============================================
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ КНОПОК
+// ============================================
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-normal;
+  border: none;
+  border-radius: $border-radius-md;
+  cursor: pointer;
+  transition: all $transition-base;
+  text-decoration: none;
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-variant($bg-color, $text-color: #fff) {
+  background-color: $bg-color;
+  color: $text-color;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($bg-color, 10%);
+  }
+  
+  &:active:not(:disabled) {
+    background-color: darken($bg-color, 15%);
+  }
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ КАРТОЧЕК
+// ============================================
+
+@mixin card {
+  background-color: $bg-primary;
+  border: $border-width-thin solid $border-color;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition-base;
+  
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ ИНПУТОВ
+// ============================================
+
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $text-primary;
+  background-color: $bg-primary;
+  border: $border-width-thin solid $border-color;
+  border-radius: $border-radius-md;
+  transition: border-color $transition-base, box-shadow $transition-base;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+  
+  &:disabled {
+    background-color: $bg-tertiary;
+    cursor: not-allowed;
+  }
+  
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ СКРОЛЛБАРА
+// ============================================
+
+@mixin custom-scrollbar($width: 8px, $track-color: $bg-tertiary, $thumb-color: $border-color) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+    border-radius: $border-radius-full;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: $border-radius-full;
+    
+    &:hover {
+      background: darken($thumb-color, 10%);
+    }
+  }
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ АНИМАЦИЙ
+// ============================================
+
+@mixin fade-in($duration: $transition-base) {
+  animation: fadeIn $duration $ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@mixin slide-up($duration: $transition-base) {
+  animation: slideUp $duration $ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ ПОЗИЦИОНИРОВАНИЯ
+// ============================================
+
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// ============================================
+// МИКСИНЫ ДЛЯ КНОПОК ПРОЕКТА
+// ============================================
+
+@mixin btn-primary {
+  padding: 8px 20px;
+  background-color: $primary-color;
+  color: $bg-primary;
+  font-family: $font-family-base;
+  font-size: 14px;
+  font-weight: $font-weight-bold;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all $transition-base;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($primary-color, 10%);
+  }
+}
+
+@mixin btn-secondary {
+  padding: 8px 20px;
+  background-color: $secondary-color;
+  color: $bg-primary;
+  font-family: $font-family-base;
+  font-size: 14px;
+  font-weight: $font-weight-bold;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all $transition-base;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($secondary-color, 10%);
+  }
+}
+
+@mixin btn-accent {
+  padding: 8px 20px;
+  background-color: $accent-color;
+  color: $bg-primary;
+  font-family: $font-family-base;
+  font-size: 14px;
+  font-weight: $font-weight-bold;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all $transition-base;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($accent-color, 10%);
+  }
+}
+
+@mixin btn-text {
+  padding: 8px 20px;
+  background: none;
+  color: $text-secondary;
+  font-family: $font-family-base;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  
+  &:hover {
+    color: darken($text-secondary, 20%);
+  }
+}
+
+@mixin modal-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  background-color: $bg-tertiary;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  font-family: $font-family-base;
+  font-size: 14px;
+  font-weight: $font-weight-bold;
+  color: $text-secondary;
+  transition: border-color $transition-fast;
+  box-sizing: border-box;
+  
+  &::placeholder {
+    color: $text-muted;
+    font-weight: $font-weight-bold;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+}
