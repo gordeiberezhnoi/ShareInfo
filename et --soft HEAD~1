@@ -1,0 +1,227 @@
+[33mcommit 5395b641872853b76b54feb80a742a46d4cf099a[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m)[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Wed Mar 25 21:50:58 2026 +0300
+
+    add Admin.vue
+
+[33mcommit 1121b08e68e3697d03562ea946aeae03faf9ca3d[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Mar 24 12:22:36 2026 +0300
+
+    add styles
+
+[33mcommit 679d38e3a185c9f45969cb12ac3b66717738c528[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Mar 23 23:53:47 2026 +0300
+
+    add Home.vue
+
+[33mcommit 9b6543f8e5f56a19ecdfe3085d07858a62b4b0de[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sun Mar 22 22:35:14 2026 +0300
+
+    add utils
+
+[33mcommit 05bc430b088f4cb4a95f12fd4a9aa3d304851fc9[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sun Mar 22 18:13:53 2026 +0300
+
+    add main component
+
+[33mcommit 9d745f1eab54e8841e9dda16f2c7e60f6f66220e[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sat Mar 21 15:27:44 2026 +0300
+
+    add configs
+
+[33mcommit ac5db35a75dc801bdb30e5f80809a59845de9f3f[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sat Mar 21 15:15:43 2026 +0300
+
+    add frontend api
+
+[33mcommit aa50e4eee016955a11efdd86c8ec734981be2ffd[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sat Mar 21 10:00:42 2026 +0300
+
+    add frontent structure
+
+[33mcommit a6db8c49f504e224966b65d37be8d200ec6dcac2[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Fri Mar 20 12:20:40 2026 +0300
+
+    add notification handler func
+
+[33mcommit decb7d68c1d64e9bd3437f96d5a1d20bae8e8954[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Mar 17 16:18:40 2026 +0300
+
+    add notification repo func
+
+[33mcommit 68b04091ddc83b2e69e59f93a55383c8ef6e49fc[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Mar 16 13:13:16 2026 +0300
+
+    add notification hub
+
+[33mcommit ff6392454a1ad800bd393599f215028cef3a44c4[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sat Mar 14 17:30:19 2026 +0300
+
+    add folders removePostFromFolder handler
+
+[33mcommit d57be37ef768e92e0bc4508ebe59377ce356bfe1[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Thu Mar 12 18:36:48 2026 +0300
+
+    add folders addPostToFolder handler
+
+[33mcommit be1f056b9a5525a62e70d96372dc56ad6fc82f97[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Thu Mar 12 14:45:12 2026 +0300
+
+    add folders update and delete handler
+
+[33mcommit ff1c389d734dc94f3426a5f0e7553ee170b2c41b[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Wed Mar 11 19:27:02 2026 +0300
+
+    add folders getprivatefolder handler
+
+[33mcommit 442293927cfdd62bb7a827c5a1b0be096541e2ea[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Wed Mar 11 12:45:23 2026 +0300
+
+    add folders getbyusername handler
+
+[33mcommit 95151854441b3fb800788ab12597831388b534e6[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Wed Mar 11 17:28:50 2026 +0300
+
+    add folders get and create handler
+
+[33mcommit df34af04d655d713f2fa7c09e86ce3f4396e94a6[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Mar 10 15:36:26 2026 +0300
+
+    add folders create handler
+
+[33mcommit a8f5a9807a00c0bc5abb453179baa216c2e3d909[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Mar 9 18:22:33 2026 +0300
+
+    add other folders repo func
+
+[33mcommit 91c4be622d726e39fe8aaadc46c4bcbfb525e168[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Mar 9 11:55:03 2026 +0300
+
+    add crud folders repo
+
+[33mcommit 17d73a728cc3d82c243461b6e6676e7ea429a3ba[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sat Mar 7 22:14:59 2026 +0300
+
+    add post handlers
+
+[33mcommit bbe2e38c407a26edf7882797641aadeb5ec29138[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sun Mar 1 16:12:30 2026 +0300
+
+    add token and comment repo func
+
+[33mcommit b35252cf3de048d29f0e794a2ccc282afee0e7e2[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sat Feb 28 14:25:41 2026 +0300
+
+    add post repo func
+
+[33mcommit d5ea896634f8e0228c2b597f2dce16db1963474c[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Feb 23 21:00:01 2026 +0300
+
+    add admin
+
+[33mcommit 5d3c14a1ae359eb01395a05e4763ec6b1c96af8e[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Fri Feb 20 10:55:32 2026 +0300
+
+    add user repo
+
+[33mcommit 06d766e1fcffc37ef960f05e52342b43ced30ca3[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Feb 16 18:05:17 2026 +0300
+
+    add user repo
+
+[33mcommit 17155f7e67402b919d06834070d008852730a7c6[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Fri Feb 13 16:37:38 2026 +0300
+
+    add auth_svc
+
+[33mcommit 562db67321b0b5f713ec059eda4567571631e714[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Feb 10 19:30:03 2026 +0300
+
+    add middleware
+
+[33mcommit dcf501fe8294ad034fd2c6a9c89b15b2fbcc8f41[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Feb 10 14:08:28 2026 +0300
+
+    add auth handlers
+
+[33mcommit 80c7fb7f12b05c921a4931a7859290a1ebb7f90f[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Feb 9 23:00:50 2026 +0300
+
+    add other routers
+
+[33mcommit e51797fe0feb9f4b1313e9084e70e2482621f8b1[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sat Feb 7 20:07:02 2026 +0300
+
+    add auth and user routers
+
+[33mcommit 223fdf0d555e949cc2368f26f770ed246923b58c[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Thu Feb 5 16:17:12 2026 +0300
+
+    add server config
+
+[33mcommit 9709968625f905c99e69c283ab88e7a0f8455c90[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Wed Feb 4 10:53:36 2026 +0300
+
+    add notification model
+
+[33mcommit 869eed8d41959fc27ebc4f4875c6210ce8be127f[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Feb 3 23:18:49 2026 +0300
+
+    add post, comment and folder models
+
+[33mcommit 594838ced7468f05c968e6388f844151e2293f77[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Feb 3 17:30:18 2026 +0300
+
+    add user and auth models
+
+[33mcommit 4b58ce2fcc9199cac3e4ebbedf26ebb6dd2f491e[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Tue Feb 3 15:09:52 2026 +0300
+
+    migrations
+
+[33mcommit 9d883ef93fa9ddb099da0fa32753a5c2c45cc309[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Mon Feb 2 17:00:32 2026 +0300
+
+    add backend structure
+
+[33mcommit e7e4e79f359c685658b46e1ba7b370fa371fcc41[m
+Author: Gordei Berezhnoi <gordeiberezhnoy.ru@mail.ru>
+Date:   Sun Feb 1 13:20:02 2026 +0300
+
+    Initial commit
