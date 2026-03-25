@@ -1,6 +1,5 @@
 <template>
   <div class="auth-page">
-    <!-- Navbar -->
     <header class="auth-header">
       <div class="container">
         <div class="header-content">
@@ -11,9 +10,7 @@
       </div>
     </header>
 
-    <!-- Auth Form -->
     <div class="auth-container">
-      <!-- Tabs -->
       <div class="auth-tabs">
         <button 
           @click="mode = 'login'" 
@@ -29,10 +26,8 @@
         </button>
       </div>
 
-      <!-- Title -->
       <h1 class="auth-title">{{ mode === 'login' ? 'Вход' : 'Регистрация' }}</h1>
 
-      <!-- Login Form -->
       <form v-if="mode === 'login'" @submit.prevent="handleLogin" class="auth-form">
         <div class="form-field">
           <input
@@ -69,8 +64,6 @@
         </button>
       </form>
 
-
-      <!-- Register Form -->
       <form v-if="mode === 'register'" @submit.prevent="handleRegister" class="auth-form">
         <div class="form-field">
           <input
@@ -136,7 +129,6 @@
           <div v-if="validationErrors.password" class="field-error">{{ validationErrors.password }}</div>
         </div>
 
-        <!-- Checkboxes -->
         <div class="checkboxes">
           <label class="checkbox-label">
             <input type="checkbox" v-model="registerForm.agreePersonalData" required />
@@ -177,11 +169,11 @@ import { useRouter } from 'vue-router'
 import { login, register } from '@/api'
 
 const router = useRouter()
-const mode = ref('login') // 'login' или 'register' - по умолчанию вход
+const mode = ref('login') 
 const showPassword = ref(false)
 const loading = ref(false)
 const errorMessage = ref('')
-const errorField = ref('') // 'login' или 'email' - поле с ошибкой
+const errorField = ref('') 
 const validationErrors = ref({
   login: '',
   email: '',
@@ -190,12 +182,11 @@ const validationErrors = ref({
   password: ''
 })
 
-// Проверка, можно ли зарегистрироваться (оба чекбокса отмечены)
+
 const canRegister = computed(() => {
   return registerForm.value.agreePersonalData && registerForm.value.agreePrivacy
 })
 
-// Очищаем ошибку при переключении режима
 watch(mode, () => {
   errorMessage.value = ''
   errorField.value = ''
@@ -223,7 +214,6 @@ const registerForm = ref({
   agreePrivacy: false
 })
 
-// Очищаем ошибки при изменении полей
 watch(() => registerForm.value.login, () => {
   if (validationErrors.value.login) validationErrors.value.login = ''
 })
@@ -251,7 +241,7 @@ async function handleLogin() {
       password: loginForm.value.password
     })
     
-    router.push('/profile') // Редирект на профиль
+    router.push('/profile') 
   } catch (error) {
     console.error('Ошибка входа:', error)
     errorMessage.value = error.response?.data?.error || 'Ошибка входа. Проверьте данные.'
@@ -261,7 +251,6 @@ async function handleLogin() {
   }
 }
 
-// Валидация формы регистрации
 function validateRegisterForm() {
   validationErrors.value = {
     login: '',
@@ -273,7 +262,7 @@ function validateRegisterForm() {
   
   let isValid = true
   
-  // Валидация логина (3-30 символов, только буквы и цифры)
+  
   if (registerForm.value.login.length < 3 || registerForm.value.login.length > 30) {
     validationErrors.value.login = 'Логин должен содержать от 3 до 30 символов'
     isValid = false
@@ -282,26 +271,23 @@ function validateRegisterForm() {
     isValid = false
   }
   
-  // Валидация email
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   if (!emailRegex.test(registerForm.value.email)) {
     validationErrors.value.email = 'Введите корректный e-mail'
     isValid = false
   }
   
-  // Валидация имени (2-50 символов)
+  
   if (registerForm.value.name.length < 2 || registerForm.value.name.length > 50) {
     validationErrors.value.name = 'Имя должно содержать от 2 до 50 символов'
     isValid = false
   }
   
-  // Валидация фамилии (2-50 символов)
   if (registerForm.value.surname.length < 2 || registerForm.value.surname.length > 50) {
     validationErrors.value.surname = 'Фамилия должна содержать от 2 до 50 символов'
     isValid = false
   }
   
-  // Валидация пароля (6-100 символов)
   if (registerForm.value.password.length < 6 || registerForm.value.password.length > 100) {
     validationErrors.value.password = 'Пароль должен содержать от 6 до 100 символов'
     isValid = false
@@ -313,8 +299,7 @@ function validateRegisterForm() {
 async function handleRegister() {
   try {
     loading.value = true
-    
-    // Очищаем предыдущие ошибки
+
     validationErrors.value = {
       login: '',
       email: '',
@@ -322,14 +307,12 @@ async function handleRegister() {
       surname: '',
       password: ''
     }
-    
-    // Проверка чекбоксов
+
     if (!registerForm.value.agreePersonalData || !registerForm.value.agreePrivacy) {
       alert('Необходимо согласиться с политиками')
       return
     }
-    
-    // Клиентская валидация
+
     if (!validateRegisterForm()) {
       return
     }
@@ -341,25 +324,23 @@ async function handleRegister() {
       surname: registerForm.value.surname,
       password: registerForm.value.password
     })
-    
-    // После регистрации автоматически входим
+
     await login({
       login: registerForm.value.login,
       password: registerForm.value.password
     })
     
-    router.push('/profile') // Редирект на профиль
+    router.push('/profile') 
   } catch (error) {
     console.error('Ошибка регистрации:', error)
     const errorText = error.response?.data?.error || 'Ошибка регистрации. Попробуйте снова.'
     
-    // Определяем поле с ошибкой по тексту ошибки от сервера
+
     if (errorText.toLowerCase().includes('email') || errorText.toLowerCase().includes('e-mail') || errorText.toLowerCase().includes('почта')) {
       validationErrors.value.email = errorText
     } else if (errorText.toLowerCase().includes('логин') || errorText.toLowerCase().includes('login')) {
       validationErrors.value.login = errorText
     } else {
-      // Общая ошибка - показываем в первом поле
       validationErrors.value.login = errorText
     }
   } finally {
@@ -371,12 +352,8 @@ async function handleRegister() {
 <style scoped lang="scss">
 .auth-page {
   min-height: 100vh;
-  background-color: $bg-primary; // #FFFFFF
+  background-color: $bg-primary; 
 }
-
-// ============================================
-// NAVBAR
-// ============================================
 
 .auth-header {
   padding: 20px 0;
@@ -384,7 +361,7 @@ async function handleRegister() {
   .container {
     max-width: 960px;
     margin: 0 auto;
-    //padding: 0 480px; // Фиксированные отступы по бокам
+    
   }
   
   .header-content {
@@ -401,7 +378,7 @@ async function handleRegister() {
   .btn-login {
     background: none;
     border: none;
-    color: $text-secondary; // #5B5B5B
+    color: $text-secondary; 
     font-family: $font-family-base;
     font-size: 14px;
     font-weight: $font-weight-bold;
@@ -415,26 +392,20 @@ async function handleRegister() {
   }
 }
 
-// ============================================
-// AUTH CONTAINER
-// ============================================
 
 .auth-container {
   max-width: 468px;
   margin: 0 auto;
   padding: 0 20px;
-  padding-top: 212px; // От navbar до табов
+  padding-top: 212px; 
 }
 
-// ============================================
-// TABS
-// ============================================
 
 .auth-tabs {
   display: flex;
   gap: 20px;
   justify-content: center;
-  margin-bottom: 22px; // От табов до заголовка
+  margin-bottom: 22px; 
 }
 
 .tab-button {
@@ -443,13 +414,13 @@ async function handleRegister() {
   font-family: $font-family-base;
   font-size: 20px;
   font-weight: $font-weight-normal;
-  color: $text-secondary; // #5B5B5B
+  color: $text-secondary;
   cursor: pointer;
   padding: 0;
   transition: color $transition-fast;
   
   &.active {
-    color: $primary-color; // #0084FF
+    color: $primary-color; 
   }
   
   &:hover {
@@ -457,75 +428,62 @@ async function handleRegister() {
   }
 }
 
-// ============================================
-// TITLE
-// ============================================
 
 .auth-title {
   font-family: $font-family-heading;
   font-size: 34px;
   font-weight: $font-weight-bold;
-  color: $text-primary; // #000000
+  color: $text-primary; 
   text-align: center;
-  margin: 0 0 41px 0; // От заголовка до полей
+  margin: 0 0 41px 0; 
 }
 
-// ============================================
-// ERROR MESSAGE
-// ============================================
 
 .field-error {
-  color: $error-color; // #FF2C41
+  color: $error-color; 
   font-size: 12px;
   margin-top: 4px;
   font-weight: $font-weight-normal;
 }
 
 .input-error {
-  border-color: $error-color !important; // #FF2C41
+  border-color: $error-color !important; 
   background-color: rgba($error-color, 0.05) !important;
 }
-
-// ============================================
-// FORM
-// ============================================
 
 .auth-form {
   width: 100%;
 }
 
 .form-field {
-  margin-bottom: 25px; // Расстояние между полями
+  margin-bottom: 25px;
 }
 
 .input-field {
   width: 100%;
   height: 32px;
   padding: 0 12px;
-  background-color: $bg-tertiary; // #D9D9D9
+  background-color: $bg-tertiary; 
   border: 1px solid transparent;
   border-radius: 7px;
   font-family: $font-family-base;
   font-size: 14px;
   font-weight: $font-weight-bold;
-  color: $text-secondary; // #5B5B5B
+  color: $text-secondary; 
   transition: all $transition-fast;
   
   &::placeholder {
-    color: $text-muted; // #A1A1A1
+    color: $text-muted;
     font-weight: $font-weight-bold;
   }
   
   &:focus {
     outline: none;
-    border-color: $primary-color; // #0084FF
-    background-color: $bg-primary; // #FFFFFF
+    border-color: $primary-color; 
+    background-color: $bg-primary; 
   }
 }
 
-// ============================================
-// PASSWORD FIELD
-// ============================================
 
 .password-wrapper {
   position: relative;
@@ -550,15 +508,11 @@ async function handleRegister() {
   }
 }
 
-// ============================================
-// CHECKBOXES
-// ============================================
-
 .checkboxes {
-  margin-bottom: 12px; // От чекбоксов до кнопки
+  margin-bottom: 12px; 
   display: flex;
   flex-direction: column;
-  gap: 12px; // Между чекбоксами
+  gap: 12px; 
 }
 
 .checkbox-label {
@@ -567,7 +521,7 @@ async function handleRegister() {
   gap: 8px;
   font-family: $font-family-base;
   font-size: 14px;
-  color: $text-secondary; // #5B5B5B
+  color: $text-secondary; 
   cursor: pointer;
   
   input[type="checkbox"] {
@@ -581,7 +535,7 @@ async function handleRegister() {
   }
   
   .link {
-    color: $primary-color; // #0084FF
+    color: $primary-color; 
     text-decoration: none;
     
     &:hover {
@@ -590,15 +544,11 @@ async function handleRegister() {
   }
 }
 
-// ============================================
-// SUBMIT BUTTON
-// ============================================
-
 .btn-submit {
   width: 100%;
   height: 40px;
-  background-color: $accent-color; // #FF9500
-  color: $bg-primary; // #FFFFFF
+  background-color: $accent-color; 
+  color: $bg-primary; 
   font-family: $font-family-base;
   font-size: 16px;
   font-weight: $font-weight-normal;
@@ -623,10 +573,9 @@ async function handleRegister() {
   }
 }
 
-// Неактивная кнопка регистрации (чекбоксы не отмечены)
 .btn-submit-disabled {
   background-color: transparent !important;
-  color: $text-secondary !important; // #5B5B5B
+  color: $text-secondary !important; 
   border: 1px solid $border-color;
   cursor: default !important;
   
@@ -637,29 +586,27 @@ async function handleRegister() {
   }
 }
 
-// ============================================
-// АДАПТИВНОСТЬ
-// ============================================
+
 
 @media (max-width: 1440px) {
   .auth-header .container {
-    padding: 0 200px; // Уменьшаем отступы
+    padding: 0 200px; 
   }
 }
 
 @media (max-width: 1100px) {
   .auth-header .container {
-    padding: 0 20px; // Минимальные отступы
+    padding: 0 20px;
   }
   
   .auth-header .header-content {
-    justify-content: center; // Логотип по центру
+    justify-content: center; 
   }
 }
 
 @media (max-width: 768px) {
   .auth-container {
-    padding-top: 100px; // Уменьшаем отступ сверху на мобильных
+    padding-top: 100px; 
   }
 }
 
