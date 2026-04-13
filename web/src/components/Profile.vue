@@ -35,7 +35,6 @@
           </div>
         </div>
       </div>
-
       <div class="profile-edit">
         <div class="edit-header">
           <img src="@/assets/images/placeholders/update.svg" alt="Редактировать" class="edit-icon" />

@@ -586,8 +586,6 @@ async function handleRegister() {
   }
 }
 
-
-
 @media (max-width: 1440px) {
   .auth-header .container {
     padding: 0 200px; 

@@ -61,6 +61,7 @@ const showLogoutModal = ref(false)
 let intervalId = null
 let eventSource = null
 
+
 onMounted(async () => {
   isAuthenticated.value = !!getToken()
   isAdmin.value = getIsAdmin()
