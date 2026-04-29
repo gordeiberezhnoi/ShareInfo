@@ -1,8 +1,4 @@
-// ============================================
-// БАЗОВЫЕ СТИЛИ
-// ============================================
 
-// Сброс стилей
 *,
 *::before,
 *::after {
@@ -11,7 +7,6 @@
   padding: 0;
 }
 
-// HTML и Body
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
@@ -28,7 +23,6 @@ body {
   min-height: 100vh;
 }
 
-// Заголовки
 h1, h2, h3, h4, h5, h6 {
   font-family: $font-family-heading;
   font-weight: $font-weight-bold;
@@ -61,7 +55,6 @@ h6 {
   font-size: $font-size-base;
 }
 
-// Параграфы
 p {
   margin: 0 0 1rem 0;
   
@@ -70,7 +63,6 @@ p {
   }
 }
 
-// Ссылки
 a {
   color: $primary-color;
   text-decoration: none;
@@ -85,21 +77,18 @@ a {
   }
 }
 
-// Списки
 ul, ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-// Изображения
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-// Кнопки
 button {
   font-family: inherit;
   cursor: pointer;
@@ -110,7 +99,6 @@ button {
   }
 }
 
-// Инпуты
 input,
 textarea,
 select {
@@ -118,7 +106,6 @@ select {
   font-size: inherit;
 }
 
-// Скроллбар
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -137,7 +124,6 @@ select {
   }
 }
 
-// Выделение текста
 ::selection {
   background-color: rgba($primary-color, 0.2);
   color: $text-primary;

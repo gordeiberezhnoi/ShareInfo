@@ -1,8 +1,3 @@
-// ============================================
-// СТИЛИ КОМПОНЕНТОВ
-// ============================================
-
-// Кнопки
 .btn {
   @include button-base;
   
@@ -38,12 +33,10 @@
   }
 }
 
-// Карточки
 .card {
   @include card;
 }
 
-// Инпуты
 .input,
 .textarea,
 .select {
@@ -61,7 +54,6 @@
   }
 }
 
-// Алерты
 .alert {
   padding: $spacing-md;
   border-radius: $border-radius-md;
@@ -92,7 +84,6 @@
   }
 }
 
-// Бейджи
 .badge {
   display: inline-block;
   padding: $spacing-xs $spacing-sm;
@@ -121,7 +112,6 @@
   }
 }
 
-// Модальные окна
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -162,7 +152,6 @@
   }
 }
 
-// Загрузка
 .loading {
   display: inline-block;
   width: 20px;
@@ -179,7 +168,6 @@
   }
 }
 
-// Пустое состояние
 .empty-state {
   text-align: center;
   padding: $spacing-2xl;

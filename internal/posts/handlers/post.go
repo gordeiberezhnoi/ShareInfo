@@ -12,7 +12,26 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-
+// CreatePost godoc
+// @Summary      Создать пост
+// @Description  Создать новый пост (авторизованный пользователь или гость). Гости могут создавать только приватные посты.
+// @Description  Поддерживает загрузку до 3 файлов (изображения/документы, макс 10MB каждый)
+// @Tags         posts
+// @Accept       mpfd
+// @Produce      json
+// @Param        title        formData  string  true   "Заголовок поста"
+// @Param        content      formData  string  true   "Содержимое поста"
+// @Param        guest_name   formData  string  false  "Имя гостя (обязательно для неавторизованных)"
+// @Param        is_private   formData  string  false  "Приватный пост (true/false, для гостей всегда true)"
+// @Param        life_period  formData  string  false  "Срок жизни в часах (по умолчанию: 168 для гостей, NULL для авторизованных)"
+// @Param        file1        formData  file    false  "Файл 1 (изображение/документ)"
+// @Param        file2        formData  file    false  "Файл 2 (изображение/документ)"
+// @Param        file3        formData  file    false  "Файл 3 (изображение/документ)"
+// @Success      201          {object}  map[string]interface{}  "message, post_id, post_link, is_private, access_token, token_expires_in_hours, warning, username"
+// @Failure      400          {object}  map[string]string
+// @Failure      500          {object}  map[string]string
+// @Security     BearerAuth
+// @Router       /posts [post]
 func CreatePost(repo *repository.PostRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		title := c.PostForm("title")
@@ -65,7 +84,6 @@ func CreatePost(repo *repository.PostRepository) gin.HandlerFunc {
 			}
 			post.GuestName = guestName
 			post.IsPrivate = true 
-
 			if lifePeriodPtr == nil {
 				defaultLifePeriod := 168
 				lifePeriodPtr = &defaultLifePeriod
@@ -78,7 +96,6 @@ func CreatePost(repo *repository.PostRepository) gin.HandlerFunc {
 			fileHeader, err := c.FormFile(fieldName)
 
 			if err != nil {
-
 				continue
 			}
 
@@ -101,7 +118,6 @@ func CreatePost(repo *repository.PostRepository) gin.HandlerFunc {
 
 		if err := repo.Create(&post); err != nil {
 			log.Println("Ошибка создания поста:", err)
-
 			repository.DeleteFile(post.Photo1Link)
 			repository.DeleteFile(post.Photo2Link)
 			repository.DeleteFile(post.Photo3Link)
@@ -119,7 +135,6 @@ func CreatePost(repo *repository.PostRepository) gin.HandlerFunc {
 
 		if post.IsPrivate {
 			if !exists {
-
 				lifePeriod = 168
 				if lifePeriodPtr != nil && *lifePeriodPtr > 0 {
 					lifePeriod = *lifePeriodPtr
@@ -167,7 +182,6 @@ func CreatePost(repo *repository.PostRepository) gin.HandlerFunc {
 
 func GetPublicPosts(repo *repository.PostRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
-
 		limit, _ := strconv.Atoi(c.DefaultQuery("limit", "20"))
 		offset, _ := strconv.Atoi(c.DefaultQuery("offset", "0"))
 
@@ -496,7 +510,6 @@ func DeletePost(repo *repository.PostRepository) gin.HandlerFunc {
 			return
 		}
 
-
 		if err := repo.DeletePermanently(post.ID); err != nil {
 			log.Println("Ошибка удаления поста:", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Не удалось удалить пост"})
@@ -670,7 +683,6 @@ func ActivatePost(repo *repository.PostRepository) gin.HandlerFunc {
 			log.Printf("[ActivatePost] Вычисленная дата архивации: %v", *archiveDate)
 		}
 
-
 		var newToken string
 		if post.IsPrivate && input.LifePeriod != nil {
 
@@ -696,7 +708,6 @@ func ActivatePost(repo *repository.PostRepository) gin.HandlerFunc {
 		c.JSON(http.StatusOK, response)
 	}
 }
-
 
 func DeletePostPermanently(repo *repository.PostRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
@@ -808,7 +819,6 @@ func RegeneratePostToken(repo *repository.PostRepository) gin.HandlerFunc {
 			return
 		}
 
-		
 		lifePeriod := 720 
 		if post.LifePeriod != nil {
 			lifePeriod = *post.LifePeriod
@@ -863,7 +873,6 @@ func GetPublicPostsByUsername(repo *repository.PostRepository) gin.HandlerFunc {
 		})
 	}
 }
-
 
 func GetAllPostsByUsername(repo *repository.PostRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {

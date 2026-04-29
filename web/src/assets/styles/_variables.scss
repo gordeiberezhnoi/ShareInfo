@@ -1,57 +1,44 @@
-// ============================================
-// ЦВЕТА
-// ============================================
 
-// Основные цвета
-$primary-color: #0084FF;      // Синий - основной цвет (кнопки, ссылки)
-$secondary-color: #6A00FF;    // Фиолетовый - вторичный цвет (кнопки)
-$accent-color: #FF9500;       // Оранжевый - акцентный цвет (кнопки)
+$primary-color: #0084FF;     
+$secondary-color: #6A00FF;   
+$accent-color: #FF9500;      
 
-// Текстовые цвета
-$text-primary: #000000;       // Черный - основной текст
-$text-secondary: #5B5B5B;     // Темно-серый - вторичный текст
-$text-muted: #A1A1A1;         // Светло-серый - приглушенный текст
+$text-primary: #000000;      
+$text-secondary: #5B5B5B;    
+$text-muted: #A1A1A1;       
 
-// Фоновые цвета
-$bg-primary: #FFFFFF;         // Белый - основной фон
-$bg-secondary: #F8F9FA;       // Очень светло-серый - вторичный фон
-$bg-tertiary: #D9D9D9;        // Светло-серый - третичный фон
 
-// Границы
-$border-color: #D9D9D9;       // Светло-серый
-$border-color-light: #E9ECEF; // Очень светло-серый
+$bg-primary: #FFFFFF;         
+$bg-secondary: #F8F9FA;      
+$bg-tertiary: #D9D9D9;       
 
-// Состояния
-$success-color: #27AE60;      // Зеленый - успех
-$warning-color: #FF9500;      // Оранжевый - предупреждение
-$error-color: #FF2C41;        // Красный - ошибка
-$info-color: #0084FF;         // Синий - информация
+$border-color: #D9D9D9;      
+$border-color-light: #E9ECEF;
 
-// ============================================
-// ТИПОГРАФИКА
-// ============================================
+$success-color: #27AE60;     
+$warning-color: #FF9500;     
+$error-color: #FF2C41;       
+$info-color: #0084FF;        
 
-// Семейства шрифтов
+
 $font-family-base: Arial, 'Helvetica Neue', Helvetica, sans-serif;
 $font-family-heading: Arial, 'Helvetica Neue', Helvetica, sans-serif;
 $font-family-mono: 'Courier New', Courier, monospace;
 
-// Размеры шрифтов
-$font-size-xs: 0.75rem;    // 12px
-$font-size-sm: 0.875rem;   // 14px
-$font-size-base: 1rem;     // 16px
-$font-size-lg: 1.125rem;   // 18px
-$font-size-xl: 1.25rem;    // 20px
-$font-size-2xl: 1.5rem;    // 24px
-$font-size-3xl: 1.875rem;  // 30px
-$font-size-4xl: 2.25rem;   // 36px
+$font-size-xs: 0.75rem;    
+$font-size-sm: 0.875rem;   
+$font-size-base: 1rem;     
+$font-size-lg: 1.125rem;   
+$font-size-xl: 1.25rem;   
+$font-size-2xl: 1.5rem;    
+$font-size-3xl: 1.875rem;  
+$font-size-4xl: 2.25rem;   
 
-// Высота строки
 $line-height-tight: 1.25;
 $line-height-normal: 1.5;
 $line-height-relaxed: 1.75;
 
-// Толщина шрифта
+
 $font-weight-light: 300;
 $font-weight-normal: 400;
 $font-weight-medium: 500;
@@ -59,46 +46,33 @@ $font-weight-semibold: 600;
 $font-weight-bold: 700;
 $font-weight-black: 900;
 
-// ============================================
-// ОТСТУПЫ И РАЗМЕРЫ
-// ============================================
 
-// Базовая единица отступа
-$spacing-unit: 0.25rem; // 4px
+$spacing-unit: 0.25rem; 
 
-// Отступы
-$spacing-xs: $spacing-unit * 1;   // 4px
-$spacing-sm: $spacing-unit * 2;   // 8px
-$spacing-md: $spacing-unit * 4;   // 16px
-$spacing-lg: $spacing-unit * 6;   // 24px
-$spacing-xl: $spacing-unit * 8;   // 32px
-$spacing-2xl: $spacing-unit * 12; // 48px
-$spacing-3xl: $spacing-unit * 16; // 64px
+$spacing-xs: $spacing-unit * 1;   
+$spacing-sm: $spacing-unit * 2;   
+$spacing-md: $spacing-unit * 4;   
+$spacing-lg: $spacing-unit * 6;   
+$spacing-xl: $spacing-unit * 8;   
+$spacing-2xl: $spacing-unit * 12; 
+$spacing-3xl: $spacing-unit * 16; 
 
-// Радиусы скругления
-$border-radius-sm: 0.25rem;  // 4px
-$border-radius-md: 0.5rem;   // 8px
-$border-radius-lg: 0.75rem;  // 12px
-$border-radius-xl: 1rem;     // 16px
-$border-radius-full: 9999px; // Полное скругление
+$border-radius-sm: 0.25rem;  
+$border-radius-md: 0.5rem;   
+$border-radius-lg: 0.75rem;  
+$border-radius-xl: 1rem;     
+$border-radius-full: 9999px; 
 
-// Толщина границ
 $border-width-thin: 1px;
 $border-width-medium: 2px;
 $border-width-thick: 4px;
 
-// ============================================
-// ТЕНИ
-// ============================================
 
 $shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 $shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 $shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 $shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
-// ============================================
-// BREAKPOINTS (адаптивность)
-// ============================================
 
 $breakpoint-xs: 480px;
 $breakpoint-sm: 640px;
@@ -107,9 +81,6 @@ $breakpoint-lg: 1024px;
 $breakpoint-xl: 1280px;
 $breakpoint-2xl: 1536px;
 
-// ============================================
-// Z-INDEX (слои)
-// ============================================
 
 $z-index-dropdown: 1000;
 $z-index-sticky: 1020;
@@ -119,9 +90,6 @@ $z-index-modal: 1050;
 $z-index-popover: 1060;
 $z-index-tooltip: 1070;
 
-// ============================================
-// ПЕРЕХОДЫ И АНИМАЦИИ
-// ============================================
 
 $transition-fast: 150ms ease-in-out;
 $transition-base: 300ms ease-in-out;

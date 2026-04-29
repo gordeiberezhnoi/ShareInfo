@@ -11,6 +11,17 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+// RegisterUser godoc
+// @Summary      Регистрация нового пользователя
+// @Description  Создание нового аккаунта пользователя
+// @Tags         auth
+// @Accept       json
+// @Produce      json
+// @Param        input  body      models.RegisterInput  true  "Данные для регистрации"
+// @Success      200    {object}  models.RegisterResponse
+// @Failure      400    {object}  models.ErrorResponse
+// @Failure      500    {object}  models.ErrorResponse
+// @Router       /auth/register [post]
 func RegisterUser(repo *repository.UserRepository, authService *services.AuthService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var input models.RegisterInput
@@ -75,7 +86,17 @@ func RegisterUser(repo *repository.UserRepository, authService *services.AuthSer
 	}
 }
 
-
+// Login godoc
+// @Summary      Вход в систему
+// @Description  Аутентификация пользователя по логину/email/телефону и паролю
+// @Tags         auth
+// @Accept       json
+// @Produce      json
+// @Param        credentials  body      models.LoginRequest  true  "Логин и пароль"
+// @Success      200          {object}  models.LoginResponse
+// @Failure      400          {object}  models.ErrorResponse
+// @Failure      401          {object}  models.ErrorResponse
+// @Router       /auth/login [post]
 func Login(repo *repository.UserRepository, authService *services.AuthService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var loginData struct {
@@ -117,6 +138,13 @@ func Login(repo *repository.UserRepository, authService *services.AuthService) g
 	}
 }
 
+// Logout godoc
+// @Summary      Выход из системы
+// @Description  Завершение сессии пользователя
+// @Tags         auth
+// @Produce      json
+// @Success      200  {object}  models.LogoutResponse
+// @Router       /auth/logout [post]
 func Logout() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{

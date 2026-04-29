@@ -18,11 +18,38 @@ type Post struct {
 	Link       string     `gorm:"column:link;not null;unique" json:"link"`
 	IsPrivate  bool       `gorm:"column:is_private;not null" json:"is_private"`
 
-
+	// Поля для JOIN (не в БД, только для чтения)
+	AuthorName string `gorm:"->;column:author_name" json:"author_name,omitempty"`
+	Username   string `gorm:"->;column:username" json:"username,omitempty"`
 }
 
 func (Post) TableName() string {
 	return "Post"
+}
+
+func (p *Post) GetArchiveDate() *time.Time {
+	if p.LifePeriod == nil || p.DeletedAt != nil {
+		return nil
+	}
+
+	archiveDate := p.CreatedAt.Add(time.Duration(*p.LifePeriod) * time.Hour)
+
+
+	if archiveDate.Second() > 0 || archiveDate.Nanosecond() > 0 {
+		archiveDate = archiveDate.Truncate(time.Minute).Add(time.Minute)
+	}
+
+	return &archiveDate
+}
+
+func (p *Post) GetArchiveDateFormatted() *string {
+	archiveDate := p.GetArchiveDate()
+	if archiveDate == nil {
+		return nil
+	}
+
+	formatted := archiveDate.Format("2006-01-02T15:04:05")
+	return &formatted
 }
 
 type CreatePostInput struct {
@@ -38,4 +65,24 @@ type UpdatePostInput struct {
 	Title     string `json:"title"`
 	Content   string `json:"content"`
 	IsPrivate *bool  `json:"is_private"`
+}
+
+type PostResponse struct {
+	Post
+	ArchiveDate *string `json:"archive_date,omitempty"`
+}
+
+func (p *Post) ToResponse() PostResponse {
+	return PostResponse{
+		Post:        *p,
+		ArchiveDate: p.GetArchiveDateFormatted(),
+	}
+}
+
+func ToResponseList(posts []Post) []PostResponse {
+	responses := make([]PostResponse, len(posts))
+	for i, post := range posts {
+		responses[i] = post.ToResponse()
+	}
+	return responses
 }

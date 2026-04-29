@@ -1,8 +1,3 @@
-// ============================================
-// СТИЛИ МАКЕТА
-// ============================================
-
-// Контейнер
 .container {
   width: 100%;
   max-width: 835px;
@@ -15,7 +10,6 @@
   padding: 0 $spacing-lg;
 }
 
-// Сетка
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -27,7 +21,6 @@
   padding: 0 $spacing-md;
 }
 
-// Утилиты для отступов
 .mt-0 { margin-top: 0 !important; }
 .mt-1 { margin-top: $spacing-xs !important; }
 .mt-2 { margin-top: $spacing-sm !important; }
@@ -56,7 +49,6 @@
 .pb-4 { padding-bottom: $spacing-lg !important; }
 .pb-5 { padding-bottom: $spacing-xl !important; }
 
-// Утилиты для текста
 .text-center {
   text-align: center !important;
 }
@@ -81,7 +73,6 @@
   color: $text-muted !important;
 }
 
-// Утилиты для display
 .d-none {
   display: none !important;
 }
@@ -98,7 +89,7 @@
   display: grid !important;
 }
 
-// Flex утилиты
+
 .flex-row {
   flex-direction: row !important;
 }
@@ -135,7 +126,6 @@
   align-items: flex-end !important;
 }
 
-// Утилиты для размеров
 .w-100 {
   width: 100% !important;
 }
