@@ -28,7 +28,6 @@ func NewPostRepository(db *gorm.DB) *PostRepository {
 }
 
 
-
 func (r *PostRepository) Create(post *models.Post) error {
 	return r.db.Create(post).Error
 }
@@ -112,6 +111,7 @@ func (r *PostRepository) GetUserPosts(userID, limit, offset int) ([]models.Post,
 		Find(&posts).Error
 	return posts, err
 }
+
 
 func GenerateAccessToken() (string, error) {
 	const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
@@ -251,6 +251,7 @@ func (r *PostRepository) FindCommentByID(id int) (*models.Comment, error) {
 func (r *PostRepository) UpdateComment(comment *models.Comment) error {
 	return r.db.Save(comment).Error
 }
+
 
 func (r *PostRepository) UpdateCommentFields(commentID int, updates map[string]interface{}) error {
 	return r.db.Model(&models.Comment{}).Where("id_comment = ?", commentID).Updates(updates).Error
@@ -408,7 +409,6 @@ func UploadFile(fileHeader *multipart.FileHeader, fileType string) (string, erro
 		".ppt":  true,
 		".pptx": true,
 		".txt":  true,
-
 		".zip": true,
 		".rar": true,
 	}
@@ -461,7 +461,6 @@ func UploadFile(fileHeader *multipart.FileHeader, fileType string) (string, erro
 
 	uploadDir := filepath.Join("./uploads", fileType)
 
-
 	err = os.MkdirAll(uploadDir, os.ModePerm)
 	if err != nil {
 		return "", err
@@ -469,11 +468,11 @@ func UploadFile(fileHeader *multipart.FileHeader, fileType string) (string, erro
 
 	originalName := strings.TrimSuffix(fileHeader.Filename, ext)
 
-
 	reg := regexp.MustCompile(`[^a-zA-Z0-9а-яА-ЯёЁ\-_]`)
 	safeName := reg.ReplaceAllString(originalName, "_")
 
 	if len(safeName) > 50 {
+
 		runes := []rune(safeName)
 		if len(runes) > 50 {
 			safeName = string(runes[:50])
@@ -483,6 +482,7 @@ func UploadFile(fileHeader *multipart.FileHeader, fileType string) (string, erro
 	randomBytes := make([]byte, 3) 
 	rand.Read(randomBytes)
 	shortHash := hex.EncodeToString(randomBytes)
+
 
 	filename := fmt.Sprintf("%s_%s%s", safeName, shortHash, ext)
 	localFilePath := filepath.Join(uploadDir, filename)
@@ -497,6 +497,7 @@ func UploadFile(fileHeader *multipart.FileHeader, fileType string) (string, erro
 	if err != nil {
 		return "", err
 	}
+
 
 	dbPath := strings.ReplaceAll(localFilePath, "\\", "/")
 	dbPath = strings.TrimPrefix(dbPath, "./")
@@ -570,7 +571,6 @@ func (r *PostRepository) GetAllPostsForAdmin(limit, offset int) ([]models.Post, 
 	return posts, err
 }
 
-
 func (r *PostRepository) GetPublicPostsByUsername(username string, limit, offset int) ([]models.Post, error) {
 	var posts []models.Post
 
@@ -580,7 +580,7 @@ func (r *PostRepository) GetPublicPostsByUsername(username string, limit, offset
 		Select("\"Post\".*, \"Profile\".name as author_name, \"Profile\".login as username").
 		Joins("INNER JOIN \"Profile\" ON \"Post\".id_user = \"Profile\".id").
 		Where("\"Profile\".login = ?", username).
-		Where("\"Post\".is_private IS NOT TRUE"). // Изменено: более явная проверка
+		Where("\"Post\".is_private IS NOT TRUE"). 
 		Where("\"Post\".deleted_at IS NULL").
 		Order("\"Post\".created_at DESC").
 		Limit(limit).
@@ -595,7 +595,6 @@ func (r *PostRepository) GetPublicPostsByUsername(username string, limit, offset
 	return posts, err
 }
 
-
 func (r *PostRepository) GetAllPostsByUsername(username string, limit, offset int) ([]models.Post, error) {
 	var posts []models.Post
 	err := r.db.Table("\"Post\"").
@@ -608,7 +607,6 @@ func (r *PostRepository) GetAllPostsByUsername(username string, limit, offset in
 		Find(&posts).Error
 	return posts, err
 }
-
 
 func (r *PostRepository) GetUserByID(userID int) (*struct {
 	Name  string
