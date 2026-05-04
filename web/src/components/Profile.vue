@@ -254,7 +254,7 @@ async function loadProfile() {
     
     
     if (!data.photo_link || data.photo_link === '') {
-      data.photo_link = 'http://localhost:8080/uploads/avatars/Default.jpg'
+      data.photo_link = 'http://shareinfo.ru/uploads/avatars/Default.jpg'
     }
     
 
@@ -290,7 +290,7 @@ function formatBirthDate(dateString) {
 }
 
 function handleImageError(event) {
-  event.target.src = 'http://localhost:8080/uploads/avatars/Default.jpg'
+  event.target.src = 'http://shareinfo.ru/uploads/avatars/Default.jpg'
 }
 
 function formatPhone(phone) {

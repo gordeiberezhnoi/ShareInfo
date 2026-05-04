@@ -84,6 +84,7 @@ func CreatePost(repo *repository.PostRepository) gin.HandlerFunc {
 			}
 			post.GuestName = guestName
 			post.IsPrivate = true 
+
 			if lifePeriodPtr == nil {
 				defaultLifePeriod := 168
 				lifePeriodPtr = &defaultLifePeriod

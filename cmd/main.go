@@ -29,7 +29,7 @@ import (
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 
-	_ "shareinfo/api" 
+	//_ "shareinfo/api" 
 )
 
 // @title           ShareInfo API
@@ -43,7 +43,7 @@ import (
 // @license.name  MIT
 // @license.url   https://opensource.org/licenses/MIT
 
-// @host      localhost:8080
+// @host      shareinfo.ru
 // @BasePath  /api
 
 // @securityDefinitions.apikey BearerAuth
@@ -76,7 +76,7 @@ func main() {
 	r := gin.Default()
 
 	r.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:3000", "http://localhost:5173"}, // Только разрешенные домены
+		AllowOrigins:     []string{"https://shareinfo.ru",  "https://shareinfo.ru", "http://localhost:3000", "http://localhost:5173"}, // Только разрешенные домены
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "X-Access-Token"},
 		ExposeHeaders:    []string{"Content-Length"},
@@ -85,7 +85,7 @@ func main() {
 	}))
 
 	r.Use(func(c *gin.Context) {
-		c.Header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://localhost:8080; font-src 'self'; connect-src 'self' http://localhost:8080; frame-ancestors 'self'; form-action 'self';")
+		c.Header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://shareinfo.ru https://shareinfo.ru; font-src 'self'; connect-src 'self' https://shareinfo.ru https://shareinfo.ru; frame-ancestors 'self'; form-action 'self';")
 		c.Header("X-Content-Type-Options", "nosniff")
 		c.Header("X-Frame-Options", "DENY")
 		c.Header("X-XSS-Protection", "1; mode=block")

@@ -12,6 +12,19 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// GetProfile godoc
+// @Summary      Получить профиль пользователя
+// @Description  Получить свой профиль (без username) или публичный профиль другого пользователя (с username)
+// @Tags         profile
+// @Produce      json
+// @Param        username  path      string  false  "Логин пользователя (для публичного профиля)"
+// @Success      200       {object}  models.User
+// @Failure      400       {object}  models.ErrorResponse
+// @Failure      403       {object}  models.ErrorResponse  "Доступ к профилю админа запрещен"
+// @Failure      404       {object}  models.ErrorResponse
+// @Security     BearerAuth
+// @Router       /profile [get]
+// @Router       /users/{username} [get]
 func GetProfile(repo *repository.UserRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		userIDVal, exists := c.Get("user_id")
@@ -87,7 +100,20 @@ func GetProfile(repo *repository.UserRepository) gin.HandlerFunc {
 	}
 }
 
-
+// UpdateProfile godoc
+// @Summary      Обновить профиль
+// @Description  Обновить данные своего профиля (поддерживает JSON и multipart/form-data)
+// @Tags         profile
+// @Accept       json
+// @Accept       mpfd
+// @Produce      json
+// @Param        profile  body      models.UpdateProfileSwagger  false  "Данные профиля (JSON)"
+// @Success      200      {object}  map[string]interface{}  "message, profile"
+// @Failure      400      {object}  models.ErrorResponse
+// @Failure      401      {object}  models.ErrorResponse
+// @Failure      500      {object}  models.ErrorResponse
+// @Security     BearerAuth
+// @Router       /profile [put]
 func UpdateProfile(repo *repository.UserRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		userIDVal, exists := c.Get("user_id")
@@ -181,6 +207,7 @@ func UpdateProfile(repo *repository.UserRepository) gin.HandlerFunc {
 			}
 
 		} else {
+
 			log.Printf("[UpdateProfile] Ошибка парсинга через multipart: %v, попытка через JSON", err)
 
 			var input models.UpdateInput
@@ -269,7 +296,17 @@ func UpdateProfile(repo *repository.UserRepository) gin.HandlerFunc {
 	}
 }
 
-
+// DeleteProfile godoc
+// @Summary      Удалить профиль
+// @Description  Удалить свой профиль навсегда
+// @Tags         profile
+// @Produce      json
+// @Success      200  {object}  map[string]string  "message"
+// @Failure      401  {object}  models.ErrorResponse
+// @Failure      404  {object}  models.ErrorResponse
+// @Failure      500  {object}  models.ErrorResponse
+// @Security     BearerAuth
+// @Router       /profile [delete]
 func DeleteProfile(repo *repository.UserRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		userIDVal, exists := c.Get("user_id")
@@ -299,7 +336,20 @@ func DeleteProfile(repo *repository.UserRepository) gin.HandlerFunc {
 	}
 }
 
-
+// ChangePassword godoc
+// @Summary      Сменить пароль
+// @Description  Изменить пароль своего аккаунта
+// @Tags         profile
+// @Accept       json
+// @Produce      json
+// @Param        passwords  body      models.ChangePasswordRequest  true  "Старый и новый пароль"
+// @Success      200        {object}  map[string]string  "message"
+// @Failure      400        {object}  models.ErrorResponse
+// @Failure      401        {object}  models.ErrorResponse
+// @Failure      404        {object}  models.ErrorResponse
+// @Failure      500        {object}  models.ErrorResponse
+// @Security     BearerAuth
+// @Router       /profile/change-password [post]
 func ChangePassword(repo *repository.UserRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var input struct {
