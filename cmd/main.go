@@ -29,7 +29,7 @@ import (
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 
-	//_ "shareinfo/api" 
+	_ "shareinfo/api" 
 )
 
 // @title           ShareInfo API
